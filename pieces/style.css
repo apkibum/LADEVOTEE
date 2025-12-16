@@ -1,0 +1,108 @@
+
+/* Gallery styles */
+*{box-sizing:border-box}
+body{margin:0;font-family:'Times New Roman', Times, serif;min-height:100vh;display:flex;align-items:center;justify-content:center}
+
+/* Index */
+.index{max-width:1100px;padding:32px;text-align:center;margin:32px auto}
+
+/* About module under the main heading on the index */
+.about-module{display:inline-flex;align-items:center;gap:12px;margin:14px auto 6px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.06);text-decoration:none;color:inherit;border:1px solid rgba(255,255,255,0.04);box-shadow:0 6px 18px rgba(0,0,0,0.18)}
+.about-module:hover{background:rgba(255,255,255,0.09)}
+.about-thumb img{width:70px;height:70px;object-fit:cover;border-radius:8px;display:block}
+.about-text{font-size:16px;font-weight:700;font-family:'Times New Roman',Times,serif;text-transform:none}
+
+/* Join link on index */
+.join-link{color:#ff2b2b;font-weight:700;text-decoration:underline;font-size:1.6rem}
+.join-link:hover{text-decoration:none}
+
+/* Index page background (white → pale yellow) */
+.index-page{background:linear-gradient(180deg,#ffffff 0%,#fff9c4 100%);min-height:100vh}
+
+/* Non-index (piece) pages: central black → gray radial gradient */
+body:not(.index-page){
+	background: radial-gradient(circle at center, #000000 0%, #333333 50%, #444444 100%);
+	min-height:100vh;
+	color: #fff;
+}
+.gallery-list{display:flex;flex-wrap:wrap;gap:16px;list-style:none;padding:0;margin:0}
+.gallery-list li a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;width:140px}
+.gallery-list img{width:100%;height:100px;object-fit:cover;border-radius:6px;display:block}
+.gallery-list span{margin-top:8px;font-size:14px}
+
+/* Gallery page */
+.gallery{width:100%;max-width:1100px;max-height:85vh;padding:18px;border-radius:10px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.gallery .home{align-self:flex-start;color:inherit;text-decoration:none;margin-bottom:4px}
+.stage{width:100%;flex:1;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.12);border-radius:8px;padding:12px}
+.stage img{max-width:100%;max-height:100%;height:auto;width:auto;object-fit:contain;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,0.25)}
+#mainImage{opacity:1;transition:opacity .48s ease}
+
+.tabs{display:flex;gap:8px;align-items:center;overflow:auto;padding:8px 4px;width:100%;}
+.thumb-btn{background:transparent;border:2px solid transparent;padding:2px;border-radius:6px;cursor:pointer}
+.thumb-btn img{width:88px;height:56px;object-fit:cover;border-radius:4px;display:block}
+.thumb-btn.active{border-color:rgba(255,255,255,0.7)}
+
+/* Thumbnail caption overlay */
+.thumb-btn{position:relative;padding:4px}
+.thumb-wrap{display:inline-block;position:relative}
+.thumb-caption{position:absolute;left:0;right:0;bottom:4px;background:rgba(0,0,0,0.64);color:#fff;padding:6px 8px;border-radius:6px;font-size:12px;opacity:0;transform:translateY(6px);transition:opacity .16s,transform .16s}
+.thumb-btn:hover .thumb-caption,.thumb-btn:focus .thumb-caption{opacity:1;transform:translateY(0)}
+
+/* Index caption overlay for the gallery list */
+.gallery-list li a{position:relative}
+.gallery-list li a span{position:absolute;left:6px;right:6px;bottom:8px;margin:0;background:rgba(0,0,0,0.64);color:#fff;padding:6px;border-radius:6px;font-size:13px;opacity:0;transform:translateY(6px);transition:opacity .16s,transform .16s}
+.gallery-list li a:hover span{opacity:1;transform:translateY(0)}
+
+/* Main caption overlay inside stage */
+.main-caption{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(0,0,0,0.5);color:#fff;padding:8px 12px;border-radius:8px;font-size:15px;opacity:0;transform:translateY(8px);transition:opacity .18s,transform .18s;text-align:center}
+.stage{position:relative}
+.stage:hover .main-caption{opacity:1;transform:translateY(0)}
+
+/* Link to full captions */
+.full-captions-link{display:inline-block;margin-top:8px;color:#FFD54F;text-decoration:underline}
+
+/* Modal captions */
+.caption-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:1200;padding:20px}
+.caption-modal{background:rgba(0,0,0,0.9);max-width:900px;width:100%;border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.04)}
+.caption-modal-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.04)}
+.caption-modal-header h3{margin:0;color:#FFD54F;font-family:'Times New Roman',Times,serif}
+.caption-modal-close{background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer}
+.caption-modal-content{padding:16px;display:flex;flex-direction:column;gap:10px;max-height:70vh;overflow:auto}
+
+.full-captions-link{background:transparent;border:1px solid rgba(255,255,255,0.08);padding:6px 10px;border-radius:8px;cursor:pointer}
+.full-captions-link:hover{background:rgba(255,255,255,0.02)}
+
+/* Side navigation arrows (overlay on the .stage) */
+.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.45);border:0;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;z-index:1100;box-shadow:0 6px 18px rgba(0,0,0,0.5)}
+.nav-arrow.left{left:12px}
+.nav-arrow.right{right:12px}
+.nav-arrow:hover{background:rgba(255,255,255,0.06)}
+
+@media (max-width:640px){
+	.nav-arrow{width:44px;height:44px;font-size:20px}
+	.nav-arrow.left{left:8px}
+	.nav-arrow.right{right:8px}
+}
+
+/* Hide thumbnail bar on piece pages (keep index listing intact) */
+body:not(.index-page) .tabs{display:none}
+
+/* Caption pages dialogue styling */
+.dialogue{max-width:900px;margin:18px auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.dialog-line{max-width:86%;padding:8px 12px;border-radius:8px}
+.dialog-line.left{align-self:flex-start;color:#ffffff;font-family:Arial,Helvetica,sans-serif;text-align:left;background:rgba(0,0,0,0.25)}
+.dialog-line.right{align-self:flex-end;color:#FFD54F;font-family:'Times New Roman',Times,serif;text-align:right;background:rgba(0,0,0,0)}
+.dialog-line p{margin:0;line-height:1.3}
+
+/* Keep gallery visually contained at 100% zoom */
+@media (min-width:1200px){
+	.gallery{max-width:1000px}
+}
+
+/* Small screens */
+@media (max-width:640px){
+	.gallery-list img{height:72px}
+	.thumb-btn img{width:64px;height:48px}
+}
+
+
